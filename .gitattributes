@@ -1,0 +1,3 @@
+# Keep the bytes in archived dataset releases stable, including checksummed CSVs.
+assets/data/teleworkability/v*/** -text
+assets/data/digital-life/*/** -text
