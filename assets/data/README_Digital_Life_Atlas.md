@@ -1,23 +1,19 @@
-# Digital Life Atlas: Data and Methods
+# Digital Life Index: Data and Methods
 
 ## Data files and source inputs
 
 The website publishes one row for each of the 50 states and the District of Columbia in 2016–2019 and 2021–2023: **357 state-year observations**. There is no 2020 value and none is interpolated. The final downloadable files contain **48 variables**:
 
-- [`digital_life_state_year.csv`](digital_life_state_year.csv)
-- [`state-year-digital-life-index.dta`](state-year-digital-life-index.dta)
+- `digital_life_state_year.csv`
+- `state-year-digital-life-index.dta`
 
-The website build uses two upstream files. `D:\digital_life_state_new.dta` supplies the current ACS remote-work and ATUS leisure measures and has 357 observations and 35 variables. `D:\state-year-digital-life-index.dta` supplies the ACS household access shares and their standardized values; it has 357 observations and 17 variables. The latter file also contains an older PCA index, but its `pc1` and `digital_life_index` fields are not used to construct the current primary index. Neither upstream file is modified by the website build.
+Both formats are available in the [Digital Life Index dashboard](../../digital-life.html#download). The [Datasets page](../../datasets.html#digital-life-index) also offers the archived 2026 release.
 
-The build script is [`../../scripts/build_digital_life_atlas_data.py`](../../scripts/build_digital_life_atlas_data.py). Recreate both downloads from the upstream inputs with:
+The website build uses two upstream files. The ACS remote-work and ATUS leisure input has 357 observations and 35 variables. The ACS household access input supplies the access shares and standardized values and has 357 observations and 17 variables. The access input also contains an older PCA index. The current primary index uses the observed household-access measures from that input.
 
-```powershell
-python scripts\build_digital_life_atlas_data.py --source-dta "D:\digital_life_state_new.dta" --access-source-dta "D:\state-year-digital-life-index.dta"
-```
+The final public Stata file has SHA-256 `d1a171e70d3f43aaffed4b54586d53800637acaf30aec1d9022b2085eff31401`. The CSV has SHA-256 `8ad1c7068506949776133e177fea9f0a6abb32e47d60b960e252c76c9ebd8f08`. The upstream Stata hashes are `be5b0b0cea5ef99226792affd4d1c892c77bdbb35ad8576929ca6550a630b455` for the remote-work and leisure input and `d7fad6a6723d50829982ba5496824ede9e6a776b08b61e3f1189d02aeec9c199` for the household access input.
 
-The final public Stata file has SHA-256 `d1a171e70d3f43aaffed4b54586d53800637acaf30aec1d9022b2085eff31401`; the CSV has SHA-256 `8ad1c7068506949776133e177fea9f0a6abb32e47d60b960e252c76c9ebd8f08`. The upstream Stata hashes are `be5b0b0cea5ef99226792affd4d1c892c77bdbb35ad8576929ca6550a630b455` for `D:\digital_life_state_new.dta` and `d7fad6a6723d50829982ba5496824ede9e6a776b08b61e3f1189d02aeec9c199` for `D:\state-year-digital-life-index.dta`.
-
-The named `D:\state-year-digital-life-index.dta` input is an older PCA-based file: its stored `digital_life_index` matches the pooled min-max rescaling of `pc1` to within 0.00000003, and its Stata label says “Digital Life Index (PCA, 0-1).” The newer input also supplies a `digital_life_index`, but it has no `pc1` or construction formula, and its values do not reproduce the equal-weight formula below. The current builder therefore constructs the primary index directly from the three verified dimensions and computes a separate, reproducible PCA alternative from those same current dimensions.
+The legacy access input contains a stored `digital_life_index` that matches the pooled min-max rescaling of `pc1` to within 0.00000003. Its Stata label reads “Digital Life Index (PCA, 0-1).” The remote-work and leisure input also supplies an index, without a `pc1` field or documented construction formula. The published data construct the primary equal-weight index and the separate PCA alternative from the three verified dimensions described below.
 
 ## Variable inventory
 
@@ -86,7 +82,7 @@ Digital Work is `remote_share`, the person-weighted share of workers age 16 or o
 
 The ATUS construction file defines digital leisure as the sum of `TRCODE=120303` (television and movies, not religious) and `TRCODE=120308` (computer use for leisure, excluding games). The former includes television/video entertainment, including streaming; the latter includes leisure computer use such as personal-interest browsing and social media. Public ATUS codes do not separate device-specific games, and the builder excludes `TRCODE=120307` because it combines digital and nondigital games.
 
-The measure covers adults age 18–64, all employment statuses. State estimates require a valid state, a positive ATUS final respondent weight, and a complete 1,440-minute diary. A valid diary with zero minutes in either included activity contributes zero. `digital_leisure_minutes_mean` is the weighted mean minutes per day; `share_any_digital_leisure` is a separate descriptive participation measure. `sh_gt_p50_digital_leisure` is a separate descriptive share above the national, year-specific weighted median. Neither participation measure enters the index. The ATUS construction documentation is `D:\ATUS\digital_life_outputs\README_ATUS_Digital_Leisure.md`.
+The measure covers adults age 18–64, all employment statuses. State estimates require a valid state, a positive ATUS final respondent weight, and a complete 1,440-minute diary. A valid diary with zero minutes in either included activity contributes zero. `digital_leisure_minutes_mean` is the weighted mean minutes per day; `share_any_digital_leisure` is a separate descriptive participation measure. `sh_gt_p50_digital_leisure` is a separate descriptive share above the national, year-specific weighted median. Neither participation measure enters the index.
 
 ### Digital Accessibility
 
@@ -156,9 +152,7 @@ Figure 4 includes all available states and the District of Columbia for the sele
 
 ## Reproducibility notes
 
-The website's active data build is the Python script linked above. It joins the ACS access fields by state FIPS and year, checks that the three standardized access fields reproduce `digital_access`, recalculates all three standardized dimensions and the equal-weight primary index, and computes the PCA alternative from the same dimensions. It does not use the legacy `pc1` or `digital_life_index` fields in `D:\state-year-digital-life-index.dta` or the undocumented supplied index in `D:\digital_life_state_new.dta`.
-
-The `D:\Digital_life_Atlas.do` and index-construction block in `D:\ACS_Internet.do` have been aligned to the equal-weight primary formula and retain PCA as `digital_life_index_pca`. The obsolete `share_cellular_data` reference in the latter was changed to the source field `share_cellular_data_plan`. These Stata files are not called by the website's Python build. The original `D:\state-year-digital-life-index.dta` remains an unchanged historical PCA file; the website builder uses it only for its ACS access measures. The ATUS activity definitions and sample restrictions above were verified against the current ATUS construction script and its README; no activity definition was inferred from the website data alone.
+The website build joins the ACS access fields by state FIPS and year and checks that the three standardized access fields reproduce `digital_access`. It then recalculates all three standardized dimensions and the equal-weight primary index and computes the PCA alternative from the same dimensions. The final files include the component and standardized fields needed to reproduce these index calculations.
 
 ## License
 
