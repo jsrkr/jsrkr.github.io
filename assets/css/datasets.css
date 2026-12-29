@@ -1,0 +1,212 @@
+.datasets-page {
+    max-width: 1160px;
+    width: 100%;
+    margin-inline: auto;
+}
+
+.datasets-page .datasets-heading {
+    color: #21484f;
+    font: 600 clamp(2rem, 4vw, 3rem)/1.12 'Newsreader', Georgia, serif;
+    margin: 12px 0 8px;
+}
+
+.datasets-intro {
+    margin-bottom: 22px;
+}
+
+.dataset-entry {
+    display: grid;
+    grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.34fr);
+    gap: clamp(20px, 3.4vw, 44px);
+    align-items: start;
+    border-top: 1px solid #e6ddd1;
+    padding: clamp(22px, 3vw, 36px) 0;
+    scroll-margin-top: 16px;
+}
+
+.dataset-details {
+    grid-area: 1 / 2;
+    min-width: 0;
+}
+
+.dataset-entry .dataset-meta {
+    color: #685447;
+    font-size: .875rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.dataset-entry h3 {
+    color: #21484f;
+    font: 600 clamp(1.55rem, 3vw, 2.1rem)/1.15 'Newsreader', Georgia, serif;
+    margin: 0 0 8px;
+}
+
+.dataset-entry .dataset-question {
+    color: #333;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.dataset-entry p {
+    margin-bottom: 9px;
+}
+
+.dataset-figure {
+    grid-area: 1 / 1;
+    min-width: 0;
+    margin: 0;
+}
+
+.dataset-figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: #fff;
+    border: 1px solid #e6ddd1;
+    border-radius: 8px;
+}
+
+.dataset-figure figcaption,
+.dataset-figure p.dataset-figure-note {
+    margin: 7px 0 0;
+    color: #5f554a;
+    font-size: .875rem;
+    line-height: 1.45;
+}
+
+.dataset-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    column-gap: 15px;
+    margin-top: 6px;
+}
+
+.datasets-page a,
+.dataset-actions button,
+.dataset-download-options summary,
+.citation-copy {
+    color: #21484f;
+    text-decoration: underline;
+    text-underline-offset: .18em;
+}
+
+.dataset-actions a,
+.dataset-actions button,
+.dataset-download-options summary,
+.citation-copy {
+    font-size: .9rem;
+    font-weight: 600;
+    line-height: 1.4;
+    padding: 5px 0;
+}
+
+.dataset-actions button,
+.citation-copy {
+    border: 0;
+    background: transparent;
+    font-family: inherit;
+    cursor: pointer;
+    text-align: left;
+}
+
+.dataset-download-options summary {
+    cursor: pointer;
+    width: fit-content;
+}
+
+.dataset-download-options .dataset-actions {
+    margin: 0 0 0 16px;
+}
+
+.dataset-citation {
+    border-left: 3px solid #e6ddd1;
+    padding-left: 12px;
+    margin-top: 12px;
+    overflow-wrap: anywhere;
+}
+
+.dataset-citation p,
+.citation-status {
+    font-size: .9rem;
+    margin: 0;
+}
+
+.citation-status {
+    margin-left: 6px;
+}
+
+.dataset-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    color: #333;
+    font-size: .85rem;
+    line-height: 1.4;
+}
+
+.dataset-table caption {
+    color: #21484f;
+    font-weight: 600;
+    text-align: left;
+    padding: 0 0 8px;
+}
+
+.dataset-table th,
+.dataset-table td {
+    border-bottom: 1px solid #e6ddd1;
+    padding: 8px clamp(5px, 1vw, 12px);
+    vertical-align: top;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+.dataset-table thead {
+    background: #f4eee6;
+}
+
+.dataset-figure .dataset-table td:last-child {
+    white-space: nowrap;
+}
+
+.dataset-methodology {
+    max-width: 820px;
+}
+
+.dataset-methodology section {
+    margin-top: 24px;
+}
+
+.dataset-methodology section h3 {
+    color: #21484f;
+    font-size: 1.15rem;
+}
+
+.dataset-methodology code {
+    overflow-wrap: anywhere;
+}
+
+.dataset-methodology ul {
+    margin: 8px 0 12px;
+    padding-left: 22px;
+}
+
+.dataset-methodology .dataset-table {
+    margin-bottom: 15px;
+}
+
+@media (max-width: 760px) {
+    .dataset-entry {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .dataset-details,
+    .dataset-figure {
+        grid-area: auto;
+    }
+
+    .dataset-figure {
+        width: min(100%, 530px);
+    }
+}

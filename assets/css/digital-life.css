@@ -669,7 +669,9 @@ body.digital-life-page {
     }
 
     .atlas-nav {
-        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 0 15px;
     }
 
     .atlas-nav a {

@@ -1,0 +1,83 @@
+.dataset-download-dialog {
+    position: fixed;
+    inset: 0;
+    width: min(34rem, calc(100% - 2rem));
+    max-height: calc(100% - 2rem);
+    margin: auto;
+    padding: clamp(1rem, 4vw, 1.5rem);
+    overflow: auto;
+    border: 1px solid #e6ddd1;
+    border-radius: .6rem;
+    background: #fffdf9;
+    color: #333;
+    box-shadow: 0 16px 40px rgb(0 0 0 / .18);
+    font: inherit;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.dataset-download-dialog::backdrop {
+    background: rgb(24 34 35 / .54);
+}
+
+.dataset-download-dialog h2 {
+    margin: 0 0 .15rem;
+    color: #21484f;
+    font-size: 1.4rem;
+}
+
+.dataset-download-dialog p {
+    margin: 0 0 .75rem;
+    font-size: .95rem;
+}
+
+.dataset-download-dialog a {
+    color: #21484f;
+    text-decoration: underline;
+    text-underline-offset: .18em;
+}
+
+.dataset-download-dialog label {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: .55rem;
+    align-items: start;
+    margin: .75rem 0;
+}
+
+.dataset-download-dialog input {
+    width: 1.05rem;
+    height: 1.05rem;
+    margin: .2rem 0 0;
+    accent-color: #21484f;
+}
+
+.dataset-dialog-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: .6rem;
+}
+
+.dataset-dialog-actions button {
+    border: 1px solid #21484f;
+    padding: .4rem .8rem;
+    border-radius: .3rem;
+    background: #fff;
+    color: #21484f;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.dataset-dialog-actions button[type="submit"] {
+    background: #21484f;
+    color: #fff;
+}
+
+.dataset-dialog-actions button:disabled {
+    background: #e9e4da;
+    border-color: #d3cabe;
+    color: #5f554a;
+    cursor: default;
+}
