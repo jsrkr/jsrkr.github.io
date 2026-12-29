@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Occupational Teleworkability Index: Data and Methodology | Jheelum Sarkar</title>
+    <meta name="description" content="Methods, coverage, and variable definitions for the Occupational Teleworkability Index, Version 1.0.">
+    <link rel="canonical" href="https://jsrkr.github.io/teleworkability-methodology.html">
+    <link rel="icon" href="assets/img/favicon.png">
+    <link rel="stylesheet" href="style.css?v=20260622">
+    <link rel="stylesheet" href="assets/css/datasets.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Jheelum Sarkar</h1>
+            <nav aria-label="Main navigation">
+                <a href="index.html">About</a>
+                <a href="research.html">Research</a>
+                <a href="teaching.html">Teaching</a>
+                <a href="other-writings.html">Policy &amp; Public Writings</a>
+                <a href="datasets.html" class="active">Datasets</a>
+                <a href="assets/files/Jheelum_Sarkar_CV.pdf" target="_blank" rel="noopener noreferrer">CV</a>
+            </nav>
+        </header>
+
+        <main class="datasets-page dataset-methodology">
+            <p><a href="datasets.html#teleworkability">Back to dataset and downloads</a></p>
+            <h2 class="datasets-heading">Occupational Teleworkability Index</h2>
+            <p>Data and Methodology · Version 1.0 · December 2026</p>
+
+            <section aria-labelledby="scope-title">
+                <h3 id="scope-title">What the scores measure</h3>
+                <p>The continuous scores measure model-estimated occupational telework potential on a 0–1 scale. Higher scores indicate greater estimated potential. The scores do not measure observed work-from-home rates, the fraction of an occupation’s tasks that can be performed remotely, or the number of remote workdays.</p>
+                <p>The broader research concerns both fully remote and hybrid work. The original classifier was trained on a narrower manual label. An occupation was labeled teleworkable when the tasks in its NCO-2015 definition could be carried out from home without requiring physical presence, machinery operation, direct in-person service delivery, or outdoor activities. Suitability for explicitly part-week telework remains an empirical question.</p>
+            </section>
+
+            <section aria-labelledby="model-title">
+                <h3 id="model-title">Model and release provenance</h3>
+                <p>The associated working paper describes supervised logistic text classification using NCO-2015 occupation titles and descriptions. The model was trained on 250 manually labeled occupations and evaluated on a separate locked sample of 150. This frozen release preserves the supplied scores without rerunning, recalibrating, or rescaling the model.</p>
+                <p>The released scores match all 20 of the highest- and lowest-ranked scores in Table 3 of the working paper at its displayed precision. The NLP values in Appendix Table B.4 differ from this release and cannot reproduce it. This release contains continuous scores only. It omits the training labels, model code, source descriptions, and threshold-based measures. Some source text contains PDF layout artifacts, so detailed occupational titles are omitted pending verification against the official manual.</p>
+            </section>
+
+            <section aria-labelledby="india-title">
+                <h3 id="india-title">India · NCO-2015</h3>
+                <p><code>teleworkability_nco2015_v1.0</code> contains 3,448 distinct eight-digit occupation codes and complete scores ranging from 0.211289 to 0.751333. Treat the occupational codes as strings to preserve their digits and punctuation.</p>
+                <table class="dataset-table">
+                    <caption>NCO-2015 variable dictionary</caption>
+                    <thead><tr><th scope="col">Variable</th><th scope="col">Definition</th></tr></thead>
+                    <tbody>
+                        <tr><th scope="row"><code>nco2015_8d</code></th><td>Detailed NCO code in its original dotted notation, such as <code>2431.0501</code>.</td></tr>
+                        <tr><th scope="row"><code>nco2015_6d</code></th><td>First six digits in dotted notation, omitting the final two qualification-related digits.</td></tr>
+                        <tr><th scope="row"><code>nco2015_4d</code></th><td>Four-digit NCO family.</td></tr>
+                        <tr><th scope="row"><code>isco08_4d</code></th><td>Four-digit prefix when the code exists in the official ISCO-08 structure. Blank for an unmatched prefix.</td></tr>
+                        <tr><th scope="row"><code>telework_score</code></th><td>Original continuous model score.</td></tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section aria-labelledby="isco-title">
+                <h3 id="isco-title">International benchmark · ISCO-08</h3>
+                <p><code>teleworkability_isco08_v1.0</code> contains one row per matched ISCO-08 unit group. NCO-2015 was designed to align its first four digits with ISCO-08. Checking those prefixes against the 436 official ISCO-08 unit groups yields 370 matches out of 373 distinct NCO prefixes. This covers 3,437 of 3,448 NCO records (99.68%) and 370 of 436 ISCO-08 groups (84.86%).</p>
+                <p>Prefixes 3127, 6116, and 7419 account for the 11 unmatched NCO records. They remain in the Indian dataset with blank ISCO-08 codes. No alternative codes are imputed. The crosswalk establishes exact code membership. It has not undergone an independent audit of occupational definitions. Absent ISCO-08 groups are missing and should be treated as such.</p>
+                <p>The main group means range from 0.276747 to 0.701327. Both means weight occupations equally at their respective level of aggregation and use no employment weights. These are India-derived benchmarks. Country-specific interpretation requires local evidence.</p>
+                <table class="dataset-table">
+                    <caption>ISCO-08 variable dictionary</caption>
+                    <thead><tr><th scope="col">Variable</th><th scope="col">Definition</th></tr></thead>
+                    <tbody>
+                        <tr><th scope="row"><code>isco08_4d</code></th><td>Official four-digit ISCO-08 unit group code.</td></tr>
+                        <tr><th scope="row"><code>isco08_title</code></th><td>ILO English unit group title.</td></tr>
+                        <tr><th scope="row"><code>n_nco8</code></th><td>Number of contributing eight-digit NCO codes.</td></tr>
+                        <tr><th scope="row"><code>n_nco6</code></th><td>Number of distinct contributing six-digit NCO codes.</td></tr>
+                        <tr><th scope="row"><code>telework_score_mean</code></th><td>Arithmetic mean of the eight-digit scores within the unit group.</td></tr>
+                        <tr><th scope="row"><code>telework_score_mean_6d</code></th><td>Robustness measure. Average within six-digit NCO codes, then take an equally weighted mean across those codes.</td></tr>
+                        <tr><th scope="row"><code>telework_score_sd</code></th><td>Sample standard deviation across eight-digit scores. Blank for the 19 unit groups with one contributing score.</td></tr>
+                        <tr><th scope="row"><code>telework_score_min</code></th><td>Minimum contributing eight-digit score.</td></tr>
+                        <tr><th scope="row"><code>telework_score_max</code></th><td>Maximum contributing eight-digit score.</td></tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <section aria-labelledby="chart-title">
+                <h3 id="chart-title">Broad occupational group figure</h3>
+                <p>The figure averages the supplied eight-digit scores within groups defined by the first digit of NCO-2015. Each detailed code receives equal weight. The table reports the values shown in the figure.</p>
+                <table class="dataset-table">
+                    <caption>Mean teleworkability by NCO-2015 major group</caption>
+                    <thead><tr><th scope="col">Major group (short label)</th><th scope="col">Codes</th><th scope="col">Mean score</th></tr></thead>
+                    <tbody>
+                        <tr><th scope="row">1 · Managers</th><td>180</td><td>0.439</td></tr>
+                        <tr><th scope="row">2 · Professionals</th><td>647</td><td>0.522</td></tr>
+                        <tr><th scope="row">3 · Technicians and associate professionals</th><td>546</td><td>0.450</td></tr>
+                        <tr><th scope="row">4 · Clerical support workers</th><td>118</td><td>0.494</td></tr>
+                        <tr><th scope="row">5 · Service and sales workers</th><td>154</td><td>0.473</td></tr>
+                        <tr><th scope="row">6 · Skilled agricultural and related workers</th><td>119</td><td>0.436</td></tr>
+                        <tr><th scope="row">7 · Craft and related trades workers</th><td>857</td><td>0.393</td></tr>
+                        <tr><th scope="row">8 · Plant and machine operators and assemblers</th><td>715</td><td>0.354</td></tr>
+                        <tr><th scope="row">9 · Elementary occupations</th><td>112</td><td>0.425</td></tr>
+                    </tbody>
+                </table>
+                <p><a href="assets/img/teleworkability-v1.0-by-occupation.png">Open the full-size figure (PNG)</a>.</p>
+            </section>
+
+            <section aria-labelledby="sources-title">
+                <h3 id="sources-title">Sources and citation</h3>
+                <p>Sarkar, Jheelum (2026). Occupational Teleworkability Index: India and ISCO-08. Version 1.0. <a href="https://jsrkr.github.io/datasets.html">https://jsrkr.github.io/datasets.html</a></p>
+                <ul>
+                    <li>Jheelum Sarkar. <a href="https://jsrkr.github.io/assets/files/JMP_Jheelum_Sarkar.pdf">Telework Exposure and Female Labor Supply in Emerging Economies: Evidence from India</a>. Working paper.</li>
+                    <li>India Directorate General of Employment. <a href="https://dge.gov.in/sites/default/files/2024-05/National_Classification_of_Occupations_Vol_I-2015.pdf">National Classification of Occupations 2015, Volume I</a>.</li>
+                    <li>International Labour Organization. <a href="https://www.ilo.org/media/42031/download">ISCO-08 structure</a>.</li>
+                </ul>
+                <p>Please cite the dataset and working paper when using the scores in research.</p>
+            </section>
+
+            <section aria-labelledby="version-title">
+                <h3 id="version-title">Versioning and verification</h3>
+                <p>Version 1.0 preserves the submitted scores for comparability with the working paper. Future releases may include verified detailed titles, revised model estimates, country-specific scores, and external validation. Use the specific version and citation for the files used in your work.</p>
+                <p>The original <a href="assets/data/teleworkability/v1.0/README.md">release README</a> and <a href="assets/data/teleworkability/v1.0/SHA256SUMS.txt">SHA-256 checksum manifest</a> accompany the downloadable CSV and Stata files.</p>
+            </section>
+        </main>
+
+        <footer>
+            <p>&copy; 2026-27 Jheelum Sarkar. All rights reserved.</p>
+        </footer>
+    </div>
+</body>
+</html>
