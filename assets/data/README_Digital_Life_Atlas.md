@@ -1,4 +1,6 @@
-# Digital Life Index: Data and Methods
+# Digital Life Atlas: Data and Methods
+
+**Version 1.0 · December 2026**
 
 ## Data files and source inputs
 
@@ -7,7 +9,7 @@ The website publishes one row for each of the 50 states and the District of Colu
 - `digital_life_state_year.csv`
 - `state-year-digital-life-index.dta`
 
-Both formats are available in the [Digital Life Index dashboard](../../digital-life.html#download). The [Datasets page](../../datasets.html#digital-life-index) also offers the archived 2026 release.
+Both formats are available in the [Digital Life Index dashboard](../../digital-life.html#download). The [Datasets page](../../datasets.html#digital-life-index) also offers the archived copy of this release. Version 1.0 is the first formally numbered release of the dataset previously labeled “2026 release.”
 
 The website build uses two upstream files. The ACS remote-work and ATUS leisure input has 357 observations and 35 variables. The ACS household access input supplies the access shares and standardized values and has 357 observations and 17 variables. The access input also contains an older PCA index. The current primary index uses the observed household-access measures from that input.
 
@@ -94,7 +96,7 @@ Each household-access measure therefore receives equal weight within Digital Acc
 
 ## Index construction
 
-The three dimensions are standardized over the pooled 357-observation state-year sample using the sample standard deviation (N−1). The primary composite uses equal weights:
+For each dimension, the pooled z-score is `z = (x − pooled mean) / pooled sample standard deviation`, where the standard deviation uses denominator N−1. The reference sample contains all 357 state-year observations. The primary composite uses equal weights:
 
 `digital_life_raw = (digital_work_score_z + digital_leisure_score_z + digital_access_score_z) / 3`
 
@@ -165,4 +167,4 @@ These licenses apply only to the Digital Life Index project and do not apply to 
 
 ## Suggested citation
 
-Sarkar, Jheelum. 2026. “Digital Life Index.” [https://jsrkr.github.io/digital-life.html](https://jsrkr.github.io/digital-life.html)
+Sarkar, Jheelum. 2026. “Digital Life Index.” Version 1.0, December 2026. [https://jsrkr.github.io/digital-life.html](https://jsrkr.github.io/digital-life.html)
