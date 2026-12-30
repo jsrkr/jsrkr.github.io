@@ -1,5 +1,5 @@
 # Occupational Teleworkability Scores — India and ISCO-08
-**Jheelum Sarkar | Version 1.0 | Proposed release date: 29 December 2026**
+**Jheelum Sarkar | Version 1.0 · December 2026**
 
 ## Scope
 This initial, frozen release provides model-derived continuous occupational telework scores (0–1). Higher values indicate greater telework potential. The research motivation encompasses remote and hybrid work; these scores are not observed work-from-home rates, fractions of tasks that can be performed remotely, or estimates of the number of remote days. The original training-label definition is described in the associated paper; the suitability of these scores for explicitly part-week telework remains an empirical question.
@@ -43,8 +43,8 @@ One row for each matched ISCO-08 unit group. The NCO-2015 classification was des
 Neither mean is employment weighted. Do not interpret the aggregate as the fraction of workers or jobs actually teleworking.
 
 ## Attribution
-Please cite the dataset and associated working paper when using these scores in research. Proposed dataset citation:
-Sarkar, Jheelum (2026). *Occupational Teleworkability Scores: India and ISCO-08*, version 1.0. https://jsrkr.github.io/.
+Please cite the dataset and associated working paper when using these scores in research. Suggested dataset citation:
+Sarkar, Jheelum (2026). Occupational Teleworkability Index: India and ISCO-08. Version 1.0, December 2026. https://jsrkr.github.io/datasets.html
 
 The owner should approve the release and applicable data-use terms before public posting. No additional license has been assigned here.
 
