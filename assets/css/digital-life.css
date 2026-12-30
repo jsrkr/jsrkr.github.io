@@ -1,12 +1,12 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('./site-colors.css');
 
 :root {
-    color-scheme: light;
-    --atlas-ink: #222;
-    --atlas-muted: #666;
-    --atlas-line: #d9d9d9;
-    --atlas-paper: #fff;
-    --atlas-link: #294f6b;
+    --atlas-ink: var(--ink);
+    --atlas-muted: var(--muted);
+    --atlas-line: var(--rule);
+    --atlas-paper: var(--page-background);
+    --atlas-link: var(--burgundy);
     --metric-life: #174b73;
     --metric-work: #bf7138;
     --metric-leisure: #42735d;
@@ -19,7 +19,6 @@
 }
 
 html {
-    scroll-behavior: smooth;
     scroll-padding-top: 20px;
 }
 
@@ -36,6 +35,8 @@ body.digital-life-page {
 
 .digital-life-page a {
     color: var(--atlas-link);
+    text-decoration: underline;
+    text-underline-offset: .17em;
 }
 
 .digital-life-page button,
@@ -44,7 +45,7 @@ body.digital-life-page {
 }
 
 .digital-life-page :focus-visible {
-    outline: 2px solid #486a82;
+    outline: 2px solid var(--atlas-link);
     outline-offset: 3px;
 }
 
@@ -56,7 +57,7 @@ body.digital-life-page {
     padding: 8px 12px;
     transform: translateY(-160%);
     color: #fff !important;
-    background: #222;
+    background: var(--burgundy);
     border-radius: 2px;
 }
 
@@ -74,8 +75,25 @@ body.digital-life-page {
 .atlas-header {
     position: relative;
     z-index: 3;
-    background: #fff;
+    background: var(--burgundy);
+    color: var(--header-text);
     border-bottom: 1px solid var(--atlas-line);
+}
+
+.digital-life-page .atlas-header a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.digital-life-page .atlas-header a:hover,
+.digital-life-page .atlas-header a[aria-current="page"] {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: .34em;
+}
+
+.digital-life-page .atlas-header :focus-visible {
+    outline-color: var(--header-text);
 }
 
 .atlas-header-inner {
@@ -87,11 +105,9 @@ body.digital-life-page {
 }
 
 .atlas-brand {
-    color: var(--atlas-ink) !important;
     font-size: 17px;
     font-weight: 600;
     line-height: 1.3;
-    text-decoration: none;
     white-space: nowrap;
 }
 
@@ -103,16 +119,8 @@ body.digital-life-page {
 
 .atlas-nav a {
     padding-block: 5px;
-    color: #444 !important;
     font-size: 15px;
     font-weight: 400;
-    text-decoration: none;
-    border-bottom: 1px solid transparent;
-}
-
-.atlas-nav a:hover {
-    color: var(--atlas-link) !important;
-    border-color: currentColor;
 }
 
 .major-section {
@@ -134,7 +142,7 @@ body.digital-life-page {
 
 .intro-subtitle {
     margin: 8px 0 0;
-    color: #383838;
+    color: var(--atlas-ink);
     font-size: 26px;
     font-weight: 400;
     line-height: 1.4;
@@ -143,7 +151,7 @@ body.digital-life-page {
 .intro-deck {
     max-width: 850px;
     margin: 17px 0 0;
-    color: #444;
+    color: var(--atlas-ink);
     font-size: 17px;
     line-height: 1.6;
 }
@@ -155,7 +163,7 @@ body.digital-life-page {
 
 .intro-about h2 {
     margin: 0;
-    color: #555;
+    color: var(--burgundy);
     font-size: 12px;
     font-weight: 600;
     letter-spacing: 0.08em;
@@ -164,7 +172,7 @@ body.digital-life-page {
 
 .intro-about p {
     margin: 5px 0 4px;
-    color: #444;
+    color: var(--atlas-ink);
     font-size: 16px;
     line-height: 1.55;
 }
@@ -212,7 +220,7 @@ body.digital-life-page {
 .section-heading h2,
 .text-content h2 {
     margin: 0;
-    color: #242424;
+    color: var(--burgundy);
     font-size: clamp(24px, 2.1vw, 28px);
     font-weight: 600;
     letter-spacing: -0.012em;
@@ -246,7 +254,7 @@ body.digital-life-page {
     margin: 2px 0 12px;
     padding: 0;
     list-style: none;
-    color: #444;
+    color: var(--atlas-ink);
     font-size: 15px;
     line-height: 1.45;
 }
@@ -273,7 +281,7 @@ body.digital-life-page {
     display: grid;
     gap: 5px;
     margin-top: 13px;
-    color: #606060;
+    color: var(--atlas-muted);
     font-size: 15px;
     line-height: 1.55;
 }
@@ -307,7 +315,7 @@ body.digital-life-page {
     flex-direction: column;
     gap: 4px;
     min-width: 180px;
-    color: #444;
+    color: var(--atlas-ink);
     font-size: 14px;
     font-weight: 500;
 }
@@ -315,9 +323,9 @@ body.digital-life-page {
 .select-control select {
     min-height: 38px;
     padding: 5px 34px 5px 9px;
-    color: #292929;
-    background-color: #fff;
-    border: 1px solid #c9c9c9;
+    color: var(--atlas-ink);
+    background-color: var(--atlas-paper);
+    border: 1px solid var(--atlas-line);
     border-radius: 3px;
     cursor: pointer;
     font-size: 15px;
@@ -334,7 +342,7 @@ body.digital-life-page {
 .map-legend {
     width: min(480px, 100%);
     margin: 2px auto 18px;
-    color: #4d4d4d;
+    color: var(--atlas-ink);
     font-size: 14px;
     line-height: 1.45;
 }
@@ -360,7 +368,7 @@ body.digital-life-page {
 .map-note {
     min-height: 24px;
     margin: 0;
-    color: #444;
+    color: var(--atlas-ink);
     font-size: 15px;
     font-weight: 500;
 }
@@ -389,7 +397,7 @@ body.digital-life-page {
 
 .profile-state-year {
     margin: 8px 0 2px;
-    color: #333;
+    color: var(--atlas-ink);
     font-size: 20px;
     font-weight: 500;
     line-height: 1.4;
@@ -418,7 +426,7 @@ body.digital-life-page {
 .text-content > p {
     max-width: 850px;
     margin: 16px 0 0;
-    color: #444;
+    color: var(--atlas-ink);
     font-size: 17px;
     line-height: 1.6;
 }
@@ -441,14 +449,14 @@ body.digital-life-page {
 }
 
 .dimension-list dt {
-    color: #303030;
+    color: var(--atlas-ink);
     font-size: 16px;
     font-weight: 600;
 }
 
 .dimension-list dd {
     margin: 6px 0 0;
-    color: #555;
+    color: var(--atlas-muted);
     font-size: 16px;
     line-height: 1.6;
 }
@@ -464,7 +472,7 @@ body.digital-life-page {
 .method-intro {
     max-width: 850px;
     margin: 0;
-    color: #444;
+    color: var(--atlas-ink);
     font-size: 17px;
     line-height: 1.6;
 }
@@ -476,7 +484,7 @@ body.digital-life-page {
 
 .method-block h3 {
     margin: 0;
-    color: #303030;
+    color: var(--burgundy);
     font-size: 16px;
     font-weight: 600;
     line-height: 1.45;
@@ -485,7 +493,7 @@ body.digital-life-page {
 .method-block p {
     max-width: 800px;
     margin: 4px 0 0;
-    color: #444;
+    color: var(--atlas-ink);
     font-size: 17px;
     line-height: 1.6;
 }
@@ -536,7 +544,7 @@ body.digital-life-page {
 
 .atlas-footer p {
     margin: 0;
-    color: #555;
+    color: var(--atlas-muted);
     font-size: 15px;
 }
 
@@ -557,9 +565,7 @@ body.digital-life-page {
 }
 
 .atlas-footer a {
-    color: #444;
     font-size: 15px;
-    text-decoration: none;
 }
 
 .atlas-footer a:hover {
@@ -582,9 +588,9 @@ body.digital-life-page {
     display: grid;
     place-items: center;
     padding: 0;
-    color: #444;
-    background: rgba(255, 255, 255, 0.96);
-    border: 1px solid #cfcfcf;
+    color: var(--atlas-ink);
+    background: var(--atlas-paper);
+    border: 1px solid var(--atlas-line);
     border-radius: 2px;
     cursor: pointer;
     font-size: 12px;
@@ -592,7 +598,7 @@ body.digital-life-page {
 }
 
 .section-controls button:hover:not(:disabled) {
-    background: #f5f5f5;
+    background: var(--atlas-line);
 }
 
 .section-controls button:disabled {
