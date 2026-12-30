@@ -34,7 +34,7 @@ body {
     margin-bottom: 34px;
 }
 
-h1, h2, h3 {
+h1, h2, h3, .home-section h4 {
     margin: 0;
     font-family: var(--heading-font);
     font-weight: 600;
@@ -45,7 +45,7 @@ h1, h2 {
     font-size: clamp(2rem, 3vw, 2.1875rem);
 }
 
-h3 {
+h3, .home-section h4 {
     font-size: clamp(1.5rem, 2.3vw, 1.625rem);
 }
 
@@ -53,8 +53,14 @@ h2 {
     margin-bottom: 14px;
 }
 
-h3 {
+h3, .home-section h4 {
     margin-bottom: 8px;
+}
+
+.section-label {
+    margin-bottom: 4px;
+    color: var(--muted);
+    font: 500 1rem/1.4 Inter, system-ui, sans-serif;
 }
 
 p {
@@ -169,7 +175,8 @@ footer p {
 }
 
 .home-about,
-.home-section > p {
+.home-section > p,
+.teaching-intro {
     max-width: 77ch;
 }
 
