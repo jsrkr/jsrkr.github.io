@@ -6,11 +6,9 @@
     margin: auto;
     padding: clamp(1rem, 4vw, 1.5rem);
     overflow: auto;
-    border: 1px solid #e6ddd1;
-    border-radius: .6rem;
-    background: #fffdf9;
-    color: #333;
-    box-shadow: 0 16px 40px rgb(0 0 0 / .18);
+    border: 1px solid #dce1e3;
+    background: #fff;
+    color: #24282b;
     font: inherit;
     line-height: 1.5;
     overflow-wrap: anywhere;
@@ -22,17 +20,17 @@
 
 .dataset-download-dialog h2 {
     margin: 0 0 .15rem;
-    color: #21484f;
-    font-size: 1.4rem;
+    color: #285c72;
+    font: 600 1.625rem/1.16 'Newsreader', Georgia, serif;
 }
 
 .dataset-download-dialog p {
     margin: 0 0 .75rem;
-    font-size: .95rem;
+    font-size: 1rem;
 }
 
 .dataset-download-dialog a {
-    color: #21484f;
+    color: #285c72;
     text-decoration: underline;
     text-underline-offset: .18em;
 }
@@ -49,7 +47,7 @@
     width: 1.05rem;
     height: 1.05rem;
     margin: .2rem 0 0;
-    accent-color: #21484f;
+    accent-color: #285c72;
 }
 
 .dataset-dialog-actions {
@@ -60,24 +58,24 @@
 }
 
 .dataset-dialog-actions button {
-    border: 1px solid #21484f;
+    border: 1px solid #285c72;
     padding: .4rem .8rem;
     border-radius: .3rem;
     background: #fff;
-    color: #21484f;
+    color: #285c72;
     font: inherit;
     font-weight: 600;
     cursor: pointer;
 }
 
 .dataset-dialog-actions button[type="submit"] {
-    background: #21484f;
+    background: #285c72;
     color: #fff;
 }
 
 .dataset-dialog-actions button:disabled {
-    background: #e9e4da;
-    border-color: #d3cabe;
-    color: #5f554a;
+    background: #eef0f1;
+    border-color: #dce1e3;
+    color: #525b61;
     cursor: default;
 }
