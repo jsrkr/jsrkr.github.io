@@ -182,8 +182,7 @@ footer p {
 }
 
 .home-about,
-.home-section > p,
-.teaching-intro {
+.home-section > p {
     max-width: 77ch;
 }
 
