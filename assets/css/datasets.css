@@ -80,7 +80,6 @@
 
 .dataset-downloads button:hover,
 .citation-copy:hover {
-    color: #163e50;
     text-decoration-thickness: .105em;
 }
 
@@ -124,7 +123,6 @@
 }
 
 .dataset-table thead th {
-    border-bottom-color: #aeb9bd;
     font-weight: 600;
 }
 
@@ -135,6 +133,14 @@
 
 .dataset-methodology section {
     margin-top: 24px;
+}
+
+.dataset-methodology h2 {
+    color: var(--ink);
+}
+
+.dataset-methodology h3 {
+    color: var(--burgundy);
 }
 
 .dataset-methodology code {

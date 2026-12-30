@@ -1,11 +1,9 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap');
+@import url('./site-colors.css');
 
 :root {
-    color-scheme: light;
-    --ink: #24282b;
-    --muted: #525b61;
-    --link: #285c72;
-    --rule: #dce1e3;
+    --link: var(--burgundy);
+    --content-width: min(1100px, calc(100% - 2 * clamp(18px, 4vw, 40px)));
     --heading-font: 'Newsreader', Georgia, serif;
 }
 
@@ -15,23 +13,28 @@
 
 body {
     margin: 0;
-    background: #fff;
+    background: var(--page-background);
     color: var(--ink);
     font: 1rem/1.65 Inter, system-ui, sans-serif;
 }
 
 .container {
-    width: min(1100px, calc(100% - 2 * clamp(18px, 4vw, 40px)));
     min-height: 100vh;
-    margin-inline: auto;
     display: flex;
     flex-direction: column;
 }
 
+.container > :is(main, footer) {
+    width: var(--content-width);
+    margin-inline-start: calc((100% - var(--content-width)) / 2);
+}
+
 .container > header {
-    padding: 28px 0 15px;
+    padding: 28px calc((100% - var(--content-width)) / 2) 15px;
     border-bottom: 1px solid var(--rule);
     margin-bottom: 34px;
+    background: var(--burgundy);
+    color: var(--header-text);
 }
 
 h1, h2, h3, .home-section h4 {
@@ -51,6 +54,7 @@ h3, .home-section h4 {
 
 h2 {
     margin-bottom: 14px;
+    color: var(--burgundy);
 }
 
 h3, .home-section h4 {
@@ -59,7 +63,7 @@ h3, .home-section h4 {
 
 .section-label {
     margin-bottom: 4px;
-    color: var(--muted);
+    color: var(--burgundy);
     font: 500 1rem/1.4 Inter, system-ui, sans-serif;
 }
 
@@ -80,7 +84,6 @@ a {
 }
 
 a:hover {
-    color: #163e50;
     text-decoration-thickness: .105em;
 }
 
@@ -98,7 +101,7 @@ header nav {
 
 header nav a {
     padding-block: 3px;
-    color: var(--muted);
+    color: inherit;
     font-size: .96rem;
     font-weight: 500;
     text-decoration: none;
@@ -106,13 +109,17 @@ header nav a {
 
 header nav a:hover,
 header nav .active {
-    color: var(--link);
     text-decoration: underline;
+    text-decoration-thickness: 1px;
     text-underline-offset: .34em;
 }
 
 header nav .active {
     font-weight: 600;
+}
+
+header :focus-visible {
+    outline-color: var(--header-text);
 }
 
 main {
@@ -200,8 +207,8 @@ footer p {
 }
 
 .home-section {
-    margin-top: 12px;
-    padding-top: 10px;
+    margin-top: 20px;
+    padding-top: 16px;
     border-top: 1px solid var(--rule);
 }
 
@@ -269,6 +276,10 @@ footer p {
 
 .teaching-group {
     margin-top: 22px;
+}
+
+.teaching-role {
+    color: var(--burgundy);
 }
 
 .teaching-affiliation,
