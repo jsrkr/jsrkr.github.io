@@ -53,10 +53,41 @@
         dialog.close();
     });
 
+    const citeDialog = document.createElement('dialog');
+    citeDialog.className = 'dataset-download-dialog';
+    citeDialog.setAttribute('aria-labelledby', 'cite-dialog-title');
+    citeDialog.innerHTML = `
+        <h2 id="cite-dialog-title">Suggested citation</h2>
+        <p data-cite-text></p>
+        <p data-cite-status role="status"></p>
+        <div class="dataset-dialog-actions">
+            <button type="button" data-cite-close>Close</button>
+            <button type="button" data-cite-copy autofocus>Copy citation</button>
+        </div>`;
+    document.body.append(citeDialog);
+
+    const citeText = citeDialog.querySelector('[data-cite-text]');
+    const citeStatus = citeDialog.querySelector('[data-cite-status]');
+    citeDialog.querySelector('[data-cite-close]').addEventListener('click', () => citeDialog.close());
+    citeDialog.querySelector('[data-cite-copy]').addEventListener('click', async () => {
+        try {
+            await navigator.clipboard.writeText(citeText.textContent);
+            citeStatus.textContent = 'Citation copied.';
+        } catch {
+            const selection = window.getSelection();
+            selection.selectAllChildren(citeText);
+            if (document.execCommand?.('copy')) {
+                selection.removeAllRanges();
+                citeStatus.textContent = 'Citation copied.';
+            } else {
+                citeStatus.textContent = 'Citation selected for copying.';
+            }
+        }
+    });
+
     datasetSections.forEach((section) => {
         const name = section.querySelector('[data-dataset-title]').textContent.trim();
-        const citationSource = section.querySelector('[data-dataset-citation]');
-        const citationText = citationSource.textContent.trim();
+        const citationText = section.querySelector('[data-dataset-citation]').textContent.trim();
         const paperUrl = section.querySelector('[data-dataset-paper]').href;
 
         section.querySelectorAll('[data-dataset-download]').forEach((button) => {
@@ -76,28 +107,15 @@
             });
         });
 
-        const copyButton = section.querySelector('[data-copy-citation]');
-        if (!copyButton) return;
+        const citeButton = section.querySelector('[data-cite]');
+        if (!citeButton) return;
 
-        const status = section.querySelector('[data-citation-status]');
-        copyButton.hidden = false;
-        copyButton.addEventListener('click', async () => {
-            try {
-                await navigator.clipboard.writeText(citationText);
-                status.textContent = 'Citation copied.';
-            } catch {
-                const selection = window.getSelection();
-                const range = document.createRange();
-                range.selectNodeContents(citationSource);
-                selection.removeAllRanges();
-                selection.addRange(range);
-                if (document.execCommand?.('copy')) {
-                    selection.removeAllRanges();
-                    status.textContent = 'Citation copied.';
-                } else {
-                    status.textContent = 'Citation selected for copying.';
-                }
-            }
+        citeButton.hidden = false;
+        citeButton.setAttribute('aria-haspopup', 'dialog');
+        citeButton.addEventListener('click', () => {
+            citeText.textContent = citationText;
+            citeStatus.textContent = '';
+            citeDialog.showModal();
         });
     });
 })();
