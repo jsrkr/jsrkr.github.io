@@ -8,7 +8,7 @@
     <link rel="canonical" href="https://jsrkr.github.io/datasets.html">
     <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="favicon.ico?v=js">
     <link rel="icon" type="image/svg+xml" sizes="any" href="assets/img/favicon-js.svg">
-    <link rel="stylesheet" href="style.css?v=20260622">
+    <link rel="stylesheet" href="assets/css/academic.css">
     <link rel="stylesheet" href="assets/css/datasets.css">
     <link rel="stylesheet" href="assets/css/dataset-downloads.css">
     <script src="assets/js/dataset-downloads.js" defer></script>
@@ -18,42 +18,48 @@
         <header>
             <h1>Jheelum Sarkar</h1>
             <nav aria-label="Main navigation">
-                <a href="index.html">About</a>
+                <a href="index.html">Home</a>
                 <a href="research.html">Research</a>
-                <a href="teaching.html">Teaching</a>
-                <a href="other-writings.html">Policy &amp; Public Writings</a>
                 <a href="datasets.html" class="active" aria-current="page">Datasets</a>
+                <a href="teaching.html">Teaching</a>
+                <a href="other-writings.html">Policy &amp; Writing</a>
                 <a href="assets/files/Jheelum_Sarkar_CV.pdf" target="_blank" rel="noopener noreferrer">CV</a>
             </nav>
         </header>
 
         <main class="datasets-page">
             <h2 class="datasets-heading">Datasets</h2>
-            <p class="datasets-intro">Data and measurement tools for studying technological change, labor markets, and digital life.</p>
 
-            <article class="dataset-entry" id="teleworkability" aria-labelledby="telework-title" data-dataset-version="Version 1.0">
+            <article class="dataset-entry" id="teleworkability" aria-labelledby="telework-title" data-dataset-version="Version 1.0 · December 2026">
                 <div class="dataset-details">
-                    <p class="dataset-meta">Available · Version 1.0</p>
-                    <h3 id="telework-title" data-dataset-title>Occupational Teleworkability Index</h3>
+                    <h3 id="telework-title" data-dataset-title>Telework Scores by Occupation</h3>
+                    <p class="dataset-meta">Version 1.0 · December 2026</p>
                     <p class="dataset-question">Which jobs are teleworkable?</p>
-                    <p>This dataset provides continuous, machine learning-based scores measuring occupational telework potential. It is designed to support research on remote and hybrid work, particularly in economies where detailed task-based occupational surveys are unavailable. The scores are available for India's National Classification of Occupations (NCO-2015) and in a harmonized format using the International Standard Classification of Occupations (ISCO-08).</p>
-                    <p><strong>Coverage.</strong> 3,448 detailed NCO-2015 occupation codes and 370 matched four-digit ISCO-08 groups. Exact prefix matches cover 99.68% of the Indian occupation records and 84.86% of official ISCO-08 unit groups. The ISCO-08 aggregates are India-derived occupational benchmarks.</p>
-                    <div class="dataset-actions" aria-label="Teleworkability data downloads">
-                        <button type="button" data-dataset-download="assets/data/teleworkability/v1.0/teleworkability_nco2015_v1.0.csv" hidden>India — NCO-2015 (CSV)</button>
-                        <button type="button" data-dataset-download="assets/data/teleworkability/v1.0/teleworkability_nco2015_v1.0.dta" hidden>India — NCO-2015 (Stata)</button>
-                        <button type="button" data-dataset-download="assets/data/teleworkability/v1.0/teleworkability_isco08_v1.0.csv" hidden>International — ISCO-08 (CSV)</button>
-                        <button type="button" data-dataset-download="assets/data/teleworkability/v1.0/teleworkability_isco08_v1.0.dta" hidden>International — ISCO-08 (Stata)</button>
-                        <button type="button" data-dataset-download="assets/data/teleworkability/v1.0/occupational_teleworkability_v1.0.zip" hidden>Download All Files (ZIP)</button>
+                    <p>Many developing countries lack detailed surveys on occupational tasks. I use machine learning and job descriptions from Indian occupation manual to estimate how teleworkable different occupations are.</p>
+                    <p>The scores are available at 8-digit Indian occupation codes (NCO-2015) and four-digit international occupation codes (ISCO-08).</p>
+                    <p><strong>Coverage:</strong> 3,448 detailed Indian occupations and 370 ISCO-08 occupational groups.</p>
+                    <div class="dataset-downloads" role="group" aria-label="Download data">
+                        <div class="dataset-download-row">
+                            <span>NCO-2015</span>
+                            <button type="button" data-dataset-download="assets/data/teleworkability/v1.0/teleworkability_nco2015_v1.0.csv" aria-label="Download NCO-2015 (CSV)" hidden>CSV</button>
+                            <button type="button" data-dataset-download="assets/data/teleworkability/v1.0/teleworkability_nco2015_v1.0.dta" aria-label="Download NCO-2015 (Stata)" hidden>Stata</button>
+                        </div>
+                        <div class="dataset-download-row">
+                            <span>ISCO-08</span>
+                            <button type="button" data-dataset-download="assets/data/teleworkability/v1.0/teleworkability_isco08_v1.0.csv" aria-label="Download ISCO-08 (CSV)" hidden>CSV</button>
+                            <button type="button" data-dataset-download="assets/data/teleworkability/v1.0/teleworkability_isco08_v1.0.dta" aria-label="Download ISCO-08 (Stata)" hidden>Stata</button>
+                        </div>
+                        <button type="button" data-dataset-download="assets/data/teleworkability/v1.0/occupational_teleworkability_v1.0.zip" hidden>Download all files (ZIP)</button>
                         <noscript><p>Enable JavaScript to use the data download dialog.</p></noscript>
                     </div>
-                    <div class="dataset-actions">
-                        <a href="teleworkability-methodology.html">Data and Methodology</a>
-                        <a href="https://jsrkr.github.io/assets/files/JMP_Jheelum_Sarkar.pdf" data-dataset-paper>Related Working Paper</a>
+                    <div class="text-links">
+                        <a href="teleworkability-methodology.html">Data and methodology</a>
+                        <a href="assets/files/JMP_Jheelum_Sarkar.pdf" data-dataset-paper>Related working paper</a>
                     </div>
                     <div class="dataset-citation">
                         <p><strong>Suggested citation</strong></p>
-                        <p data-dataset-citation>Sarkar, Jheelum (2026). Occupational Teleworkability Index: India and ISCO-08. Version 1.0. https://jsrkr.github.io/datasets.html</p>
-                        <button type="button" class="citation-copy" data-copy-citation hidden>Copy Citation</button>
+                        <p data-dataset-citation>Sarkar, Jheelum (2026). Occupational Teleworkability Index: India and ISCO-08. Version 1.0, December 2026. https://jsrkr.github.io/datasets.html</p>
+                        <button type="button" class="citation-copy" data-copy-citation hidden>Copy citation</button>
                         <span class="citation-status" data-citation-status role="status"></span>
                     </div>
                 </div>
@@ -61,34 +67,35 @@
                     <a href="assets/img/teleworkability-v1.0-by-occupation.png">
                         <img src="assets/img/teleworkability-v1.0-by-occupation.png" width="1280" height="848" decoding="async" alt="Mean scores by nine NCO-2015 major groups. Professionals have the highest mean (0.522), and plant and machine operators have the lowest (0.354).">
                     </a>
-                    <figcaption>Mean teleworkability score by NCO-2015 major group. Each detailed occupation code receives equal weight.</figcaption>
+                    <figcaption>Average teleworkability scores by occupation group</figcaption>
                 </figure>
             </article>
 
-            <article class="dataset-entry" id="digital-life-index" aria-labelledby="dli-title" data-dataset-version="2026 release · 2016–2019 and 2021–2023">
+            <article class="dataset-entry" id="digital-life-index" aria-labelledby="dli-title" data-dataset-version="Version 1.0 · December 2026">
                 <div class="dataset-details">
-                    <p class="dataset-meta">Available · 2026 release</p>
                     <h3 id="dli-title" data-dataset-title>Digital Life Index (DLI)</h3>
+                    <p class="dataset-meta">Version 1.0 · December 2026</p>
                     <p class="dataset-question">How is technology changing the way we work and live?</p>
-                    <p>The Digital Life Index captures the extent to which digital technologies are integrated into everyday life across U.S. states. It measures three dimensions of digital life: remote work, digital leisure, and digital accessibility. The dataset combines information from the American Community Survey (ACS) and the American Time Use Survey (ATUS).</p>
-                    <p><strong>Coverage.</strong> 357 state-year observations across all 50 U.S. states and the District of Columbia, 2016–2019 and 2021–2023.</p>
-                    <div class="dataset-actions">
-                        <a href="digital-life.html">Interactive Dashboard</a>
-                        <a href="digital-life.html#method">Data and Methodology</a>
-                        <a href="assets/files/Digital_Life_and_Fertility.pdf" data-dataset-paper>Related Working Paper</a>
-                    </div>
-                    <details class="dataset-download-options">
-                        <summary>Download Data</summary>
-                        <div class="dataset-actions">
-                            <button type="button" data-dataset-download="assets/data/digital-life/2026/digital_life_state_year.csv" hidden>Digital Life Index (CSV)</button>
-                            <button type="button" data-dataset-download="assets/data/digital-life/2026/state-year-digital-life-index.dta" hidden>Digital Life Index (Stata)</button>
-                            <noscript><p>Enable JavaScript to use the data download dialog.</p></noscript>
+                    <p>I construct a Digital Life Index to capture three dimensions of digital life: remote work, digital leisure, and digital accessibility.</p>
+                    <p>Using data from the American Community Survey (ACS) and American Time Use Survey (ATUS), I standardize the three dimensions and combine them using equal weights. The resulting index is rescaled to range between 0 and 1, with higher values indicating greater digital engagement and accessibility.</p>
+                    <p><strong>Coverage:</strong> 50 U.S. states and the District of Columbia, 2016–2023 (excluding 2020).</p>
+                    <div class="dataset-downloads" role="group" aria-label="Download data">
+                        <div class="dataset-download-row">
+                            <span>State-year data</span>
+                            <button type="button" data-dataset-download="assets/data/digital-life/2026/digital_life_state_year.csv" aria-label="Download Digital Life Index (CSV)" hidden>CSV</button>
+                            <button type="button" data-dataset-download="assets/data/digital-life/2026/state-year-digital-life-index.dta" aria-label="Download Digital Life Index (Stata)" hidden>Stata</button>
                         </div>
-                    </details>
+                        <noscript><p>Enable JavaScript to use the data download dialog.</p></noscript>
+                    </div>
+                    <div class="text-links">
+                        <a href="digital-life.html">Interactive dashboard</a>
+                        <a href="digital-life.html#method">Data and methodology</a>
+                        <a href="assets/files/Digital_Life_and_Fertility.pdf" data-dataset-paper>Related working paper</a>
+                    </div>
                     <div class="dataset-citation">
                         <p><strong>Suggested citation</strong></p>
-                        <p data-dataset-citation>Sarkar, Jheelum. 2026. “Digital Life Index.” https://jsrkr.github.io/digital-life.html</p>
-                        <button type="button" class="citation-copy" data-copy-citation hidden>Copy Citation</button>
+                        <p data-dataset-citation>Sarkar, Jheelum. 2026. “Digital Life Index.” Version 1.0, December 2026. https://jsrkr.github.io/digital-life.html</p>
+                        <button type="button" class="citation-copy" data-copy-citation hidden>Copy citation</button>
                         <span class="citation-status" data-citation-status role="status"></span>
                     </div>
                 </div>
@@ -102,32 +109,16 @@
 
             <article class="dataset-entry" id="generative-ai-exposure" aria-labelledby="ai-title">
                 <div class="dataset-details">
-                    <p class="dataset-meta">Research preview</p>
-                    <h3 id="ai-title">Generative AI Exposure in Remote-Compatible Occupations</h3>
-                    <p class="dataset-question">Which remote-compatible jobs are most exposed to generative AI, and is that exposure substitutive or complementary?</p>
-                    <p>This project develops task- and occupation-level measures of generative AI exposure in remote-compatible occupations. Combining information from remote-work job postings, O*NET occupational tasks and work activities, and large language model classifications, the dataset distinguishes between AI substitutability and AI complementarity.</p>
-                    <p>The project examines not only which tasks are exposed to AI, but also which occupations are most exposed and the direction of that exposure.</p>
-                    <p><strong>Data sources.</strong> Hansen et al.'s WFH Map and remote-work job postings, O*NET occupational tasks and detailed work activities, and OpenAI API-based classifications.</p>
-                    <p><strong>Initial research coverage.</strong> 361 occupations.</p>
-                    <p>The full dataset is currently reserved for ongoing research. Researchers interested in the methodology, potential applications, or collaborations are welcome to contact me.</p>
-                    <div class="dataset-actions"><a href="mailto:js8622a@american.edu">Contact Jheelum Sarkar</a></div>
+                    <h3 id="ai-title">AI Exposure in Remote-Compatible Jobs</h3>
+                    <p class="dataset-meta">Research in progress</p>
+                    <p class="dataset-question">How might generative AI transform remote-compatible jobs?</p>
+                    <p>I examine the potential for generative AI to substitute for or complement work in remote-compatible occupations.</p>
+                    <p>The dataset is part of my ongoing research and is not yet publicly available. For research inquiries or potential collaborations, please feel free to <a href="mailto:js8622a@american.edu">contact me</a>.</p>
                 </div>
-                <div class="dataset-figure">
-                    <table class="dataset-table" aria-describedby="ai-preview-note">
-                        <caption>Selected preliminary model classifications</caption>
-                        <thead>
-                            <tr><th scope="col">Occupation</th><th scope="col">Work activity</th><th scope="col">Model classification</th></tr>
-                        </thead>
-                        <tbody>
-                            <tr><td>Market Research Analyst</td><td>Analyze consumer trends</td><td>Substitutable</td></tr>
-                            <tr><td>Market Research Analyst</td><td>Discuss business strategies with managers</td><td>Complementary</td></tr>
-                            <tr><td>Market Research Analyst</td><td>Supervise employees</td><td>Neither</td></tr>
-                            <tr><td>Technical Writer</td><td>Write informational material</td><td>Substitutable</td></tr>
-                            <tr><td>Technical Writer</td><td>Confer with clients to determine needs</td><td>Complementary</td></tr>
-                        </tbody>
-                    </table>
-                    <p class="dataset-figure-note" id="ai-preview-note">These examples are preliminary. They are neither representative occupation-level estimates nor independently validated classifications.</p>
-                </div>
+                <figure class="dataset-figure dataset-figure-concept">
+                    <img src="assets/img/ai-future-of-work.webp" width="768" height="512" loading="lazy" decoding="async" alt="Line illustration of an open laptop with an AI sparkle symbol on its screen.">
+                    <figcaption>AI &amp; the Future of Work</figcaption>
+                </figure>
             </article>
         </main>
 

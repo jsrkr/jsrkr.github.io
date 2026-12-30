@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Teleworkability Methodology | Jheelum Sarkar</title>
-    <meta name="description" content="Methods, coverage, and variable definitions for the Occupational Teleworkability Index, Version 1.0.">
+    <title>Telework Scores by Occupation: Data and Methodology | Jheelum Sarkar</title>
+    <meta name="description" content="Methods, coverage, and variable definitions for Telework Scores by Occupation, Version 1.0 · December 2026.">
     <link rel="canonical" href="https://jsrkr.github.io/teleworkability-methodology.html">
     <link rel="icon" type="image/x-icon" sizes="16x16 32x32 48x48" href="favicon.ico?v=js">
     <link rel="icon" type="image/svg+xml" sizes="any" href="assets/img/favicon-js.svg">
-    <link rel="stylesheet" href="style.css?v=20260622">
+    <link rel="stylesheet" href="assets/css/academic.css">
     <link rel="stylesheet" href="assets/css/datasets.css">
 </head>
 <body>
@@ -16,18 +16,18 @@
         <header>
             <h1>Jheelum Sarkar</h1>
             <nav aria-label="Main navigation">
-                <a href="index.html">About</a>
+                <a href="index.html">Home</a>
                 <a href="research.html">Research</a>
+                <a href="datasets.html" class="active" aria-current="location">Datasets</a>
                 <a href="teaching.html">Teaching</a>
-                <a href="other-writings.html">Policy &amp; Public Writings</a>
-                <a href="datasets.html" class="active">Datasets</a>
+                <a href="other-writings.html">Policy &amp; Writing</a>
                 <a href="assets/files/Jheelum_Sarkar_CV.pdf" target="_blank" rel="noopener noreferrer">CV</a>
             </nav>
         </header>
 
         <main class="datasets-page dataset-methodology">
             <p><a href="datasets.html#teleworkability">Back to dataset and downloads</a></p>
-            <h2 class="datasets-heading">Occupational Teleworkability Index</h2>
+            <h2 class="datasets-heading">Telework Scores by Occupation</h2>
             <p>Data and Methodology · Version 1.0 · December 2026</p>
 
             <section aria-labelledby="scope-title">
@@ -59,10 +59,10 @@
             </section>
 
             <section aria-labelledby="isco-title">
-                <h3 id="isco-title">International benchmark · ISCO-08</h3>
+                <h3 id="isco-title">ISCO-08 harmonization</h3>
                 <p><code>teleworkability_isco08_v1.0</code> contains one row per matched ISCO-08 unit group. NCO-2015 was designed to align its first four digits with ISCO-08. Checking those prefixes against the 436 official ISCO-08 unit groups yields 370 matches out of 373 distinct NCO prefixes. This covers 3,437 of 3,448 NCO records (99.68%) and 370 of 436 ISCO-08 groups (84.86%).</p>
                 <p>Prefixes 3127, 6116, and 7419 account for the 11 unmatched NCO records. They remain in the Indian dataset with blank ISCO-08 codes. No alternative codes are imputed. The crosswalk establishes exact code membership. It has not undergone an independent audit of occupational definitions. Absent ISCO-08 groups are missing and should be treated as such.</p>
-                <p>The main group means range from 0.276747 to 0.701327. Both means weight occupations equally at their respective level of aggregation and use no employment weights. These are India-derived benchmarks. Country-specific interpretation requires local evidence.</p>
+                <p>The primary unit-group scores range from 0.276747 to 0.701327. The primary measure weights eight-digit NCO records equally within each ISCO-08 unit group. The robustness measure first averages within six-digit NCO codes, then weights those codes equally. Neither measure uses employment weights. These are India-derived benchmarks. Country-specific interpretation requires local evidence.</p>
                 <table class="dataset-table">
                     <caption>ISCO-08 variable dictionary</caption>
                     <thead><tr><th scope="col">Variable</th><th scope="col">Definition</th></tr></thead>
@@ -103,9 +103,9 @@
 
             <section aria-labelledby="sources-title">
                 <h3 id="sources-title">Sources and citation</h3>
-                <p>Sarkar, Jheelum (2026). Occupational Teleworkability Index: India and ISCO-08. Version 1.0. <a href="https://jsrkr.github.io/datasets.html">https://jsrkr.github.io/datasets.html</a></p>
+                <p>Sarkar, Jheelum (2026). Occupational Teleworkability Index: India and ISCO-08. Version 1.0, December 2026. <a href="datasets.html">https://jsrkr.github.io/datasets.html</a></p>
                 <ul>
-                    <li>Jheelum Sarkar. <a href="https://jsrkr.github.io/assets/files/JMP_Jheelum_Sarkar.pdf">Telework Exposure and Female Labor Supply in Emerging Economies: Evidence from India</a>. Working paper.</li>
+                    <li>Jheelum Sarkar. <a href="assets/files/JMP_Jheelum_Sarkar.pdf">Telework Exposure and Female Labor Supply in Emerging Economies: Evidence from India</a>. Working paper.</li>
                     <li>India Directorate General of Employment. <a href="https://dge.gov.in/sites/default/files/2024-05/National_Classification_of_Occupations_Vol_I-2015.pdf">National Classification of Occupations 2015, Volume I</a>.</li>
                     <li>International Labour Organization. <a href="https://www.ilo.org/media/42031/download">ISCO-08 structure</a>.</li>
                 </ul>
