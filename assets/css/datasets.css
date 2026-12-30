@@ -49,15 +49,22 @@
 }
 
 .dataset-downloads {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    column-gap: 13px;
     width: fit-content;
     margin: 14px 0 6px;
 }
 
 .dataset-download-row {
     display: grid;
-    grid-template-columns: minmax(8.4rem, auto) auto auto;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
     align-items: baseline;
-    column-gap: 13px;
+}
+
+.dataset-downloads > :is(button, noscript) {
+    grid-column: 1 / -1;
 }
 
 .dataset-download-row span {
@@ -66,7 +73,7 @@
 }
 
 .dataset-downloads button,
-.citation-copy {
+.cite-link {
     border: 0;
     padding: 4px 0;
     background: transparent;
@@ -79,26 +86,13 @@
 }
 
 .dataset-downloads button:hover,
-.citation-copy:hover {
+.cite-link:hover {
     text-decoration-thickness: .105em;
 }
 
-.dataset-citation {
-    margin-top: 14px;
-    padding-top: 10px;
-    border-top: 1px solid var(--rule);
-    overflow-wrap: anywhere;
-}
-
-.dataset-citation p,
-.citation-status {
-    color: var(--muted);
-    font-size: .875rem;
-    margin: 0;
-}
-
-.citation-status {
-    margin-left: 6px;
+.cite-link {
+    padding: 0;
+    font: inherit;
 }
 
 .dataset-table {
